@@ -1,0 +1,760 @@
+{
+  "project": "Leaf-Bloom",
+  "total_files": 30,
+  "total_edges": 53,
+  "circular_dependencies": [],
+  "nodes": [
+    {
+      "file": "api/gurgaon/[...path].mjs",
+      "lang": "javascript",
+      "lines": 5,
+      "raw_imports": [
+        "../../server/api.mjs"
+      ],
+      "symbols": [
+        "L3: function handler(req, res) {"
+      ]
+    },
+    {
+      "file": "index.js",
+      "lang": "javascript",
+      "lines": 4,
+      "raw_imports": [
+        "./src/App",
+        "expo"
+      ],
+      "symbols": []
+    },
+    {
+      "file": "metro.config.js",
+      "lang": "javascript",
+      "lines": 12,
+      "raw_imports": [
+        "./server/api.mjs",
+        "expo/metro-config"
+      ],
+      "symbols": []
+    },
+    {
+      "file": "scripts/build-history.py",
+      "lang": "python",
+      "lines": 46,
+      "raw_imports": [
+        "hashlib",
+        "json",
+        "pandas",
+        "pathlib",
+        "pyarrow.parquet"
+      ],
+      "symbols": [
+        "L31: def num(v):"
+      ]
+    },
+    {
+      "file": "scripts/build-seed.mjs",
+      "lang": "javascript",
+      "lines": 63,
+      "raw_imports": [
+        "../server/commodities.mjs",
+        "node:fs",
+        "node:path",
+        "node:url"
+      ],
+      "symbols": [
+        "L15: function parseCsv(text) {",
+        "L33: const h = rows.findIndex(r => r[0] === 'State/UT')",
+        "L45: const existing = entry.records.find(x => x[0] === date)",
+        "L53: function r0(row) { return row.slice(0, 5).join('|'); }",
+        "L55: const dates = Object.values(district).flatMap(v => v.records.map(x => x[0])).sort()"
+      ]
+    },
+    {
+      "file": "scripts/import-mandi-csv.mjs",
+      "lang": "javascript",
+      "lines": 187,
+      "raw_imports": [
+        "../server/commodities.mjs",
+        "node:fs",
+        "node:path"
+      ],
+      "symbols": [
+        "L5: function loadDotEnv() {",
+        "L20: function splitCsvLine(line) {",
+        "L44: function toIsoDate(val) {",
+        "L52: function parseCsvFile(filePath) {",
+        "L53: const lines = readFileSync(filePath, 'utf8').split(/\\r?\\n/).map(l => l.trim()).filter(Boolean)",
+        "L72: const idxArrival = headers.findIndex(h => h.toLowerCase().startsWith('arrival quantity'))",
+        "L73: const idxModal = headers.findIndex(h => h.toLowerCase().startsWith('modal price'))",
+        "L109: function collectCsvFiles(targetPath) {",
+        "L123: async function upsertBatch(url, key, batch) {",
+        "L137: const text = await res.text().catch(() => '')",
+        "L142: async function main() {"
+      ]
+    },
+    {
+      "file": "scripts/import-mandi-json.mjs",
+      "lang": "javascript",
+      "lines": 169,
+      "raw_imports": [
+        "../server/commodities.mjs",
+        "node:fs"
+      ],
+      "symbols": [
+        "L4: function loadDotEnv() {",
+        "L19: function extractRowsFromJson(filePath) {",
+        "L108: async function upsertBatch(url, key, batch) {",
+        "L122: const text = await res.text().catch(() => '')",
+        "L127: async function main() {"
+      ]
+    },
+    {
+      "file": "scripts/sync-api-to-supabase.mjs",
+      "lang": "javascript",
+      "lines": 116,
+      "raw_imports": [
+        "../server/commodities.mjs",
+        "../server/mandi-client.mjs",
+        "../server/updater.mjs",
+        "node:fs"
+      ],
+      "symbols": [
+        "L6: function loadDotEnv() {",
+        "L21: function buildRowsFromApi(records, today) {",
+        "L66: async function upsertBatch(url, key, batch) {",
+        "L80: const text = await res.text().catch(() => '')",
+        "L85: async function main() {"
+      ]
+    },
+    {
+      "file": "server/api.mjs",
+      "lang": "javascript",
+      "lines": 76,
+      "raw_imports": [
+        "./commodities.mjs",
+        "./mandi-client.mjs",
+        "./store.mjs",
+        "./updater.mjs"
+      ],
+      "symbols": [
+        "L6: function send(res, status, body, cache = 'no-store') {",
+        "L12: function toResponse(doc, status) {",
+        "L13: const commodities = Object.entries(doc.district).map(([key, entry]) => ({",
+        "L19: const hasDataGov = commodities.some(c => c.series.some(s => s.source === 'data.gov.in'))",
+        "L34: async function gurgaonApi(req, res) {",
+        "L48: const perKg = v => { const n = validPrice(v); return n === null ? null : n / 100; }",
+        "L50: const rows = records.filter(isGurgaon).map(r => ({",
+        "L70: const [doc, status] = await Promise.all([loadDistrict(), loadStatus().catch(() => ({}))])"
+      ]
+    },
+    {
+      "file": "server/auth.mjs",
+      "lang": "javascript",
+      "lines": 0,
+      "raw_imports": [],
+      "symbols": []
+    },
+    {
+      "file": "server/commodities.mjs",
+      "lang": "javascript",
+      "lines": 21,
+      "raw_imports": [],
+      "symbols": [
+        "L2: function normalizeCommodity(value) {",
+        "L15: export const normalizeMarket = value => String(value || '').trim().toLowerCase().replace(/\\s+/g, ' ');",
+        "L18: export const DISPLAY_NAMES = {"
+      ]
+    },
+    {
+      "file": "server/mandi-client.mjs",
+      "lang": "javascript",
+      "lines": 67,
+      "raw_imports": [
+        "node:fs"
+      ],
+      "symbols": [
+        "L7: function readEnvKey(name) {",
+        "L22: function apiErrorMessage(body, source, status) {",
+        "L27: async function getJson(url, options, source) {",
+        "L43: async function fetchDataGov({ state, district }) {"
+      ]
+    },
+    {
+      "file": "server/store.mjs",
+      "lang": "javascript",
+      "lines": 215,
+      "raw_imports": [
+        "./commodities.mjs",
+        "node:fs",
+        "node:path"
+      ],
+      "symbols": [
+        "L14: const kvUrl = () => process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL",
+        "L15: const kvToken = () => process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN",
+        "L17: function backend() {",
+        "L21: export const isPersistent = () => backend() !== 'none';",
+        "L23: async function redis(command) {",
+        "L28: const body = await response.json().catch(() => ({}))",
+        "L34: function loadSeed() {",
+        "L43: async function read(name) {",
+        "L55: async function write(name, value) {",
+        "L71: function mergeSeed(stored, seed) {",
+        "L76: const byDate = new Map(entry.records.map(r => [r[0], r]))",
+        "L86: function supabaseConfig() {",
+        "L95: async function loadFromSupabase() {",
+        "L110: const errText = await res.text().catch(() => '')",
+        "L178: const dateMap = new Map(existing.records.map(rec => [rec[0], rec]))",
+        "L191: function getDistrictSource() {",
+        "L195: async function loadDistrict() {",
+        "L196: const fromSb = await loadFromSupabase().catch(() => null)",
+        "L211: export const saveDistrict = doc => write('district', doc);",
+        "L212: export const loadMarket = async key => (await read('market:' + key)) || null;",
+        "L213: export const saveMarket = (key, doc) => write('market:' + key, doc);",
+        "L214: export const loadStatus = async () => (await read('status')) || {};",
+        "L215: export const saveStatus = doc => write('status', doc);"
+      ]
+    },
+    {
+      "file": "server/updater.mjs",
+      "lang": "javascript",
+      "lines": 125,
+      "raw_imports": [
+        "./commodities.mjs",
+        "./mandi-client.mjs",
+        "./store.mjs"
+      ],
+      "symbols": [
+        "L5: export const LOCATION = { state: 'Haryana', district: 'Gurgaon', markets: [] };",
+        "L8: function indiaToday(now = new Date()) {",
+        "L13: function validPrice(value) {",
+        "L19: export const fromDataGovDate = value => {",
+        "L24: export const isGurgaon = r => String(r.state).trim().toLowerCase() === 'haryana'",
+        "L29: function groupApiRows(rows, today) {",
+        "L51: function applyDistrictUpdates(district, grouped) {",
+        "L63: const mean = prices.reduce((a, b) => a + b, 0) / prices.length",
+        "L72: function applyMarketUpdates(existing, market, grouped) {",
+        "L79: const have = new Set(series.map(r => r[0]))",
+        "L88: async function refreshPrices({ force = false, minIntervalMs = 30 * 60 * 1000 } = {}) {",
+        "L89: const status = await loadStatus().catch(() => ({}))",
+        "L110: const subset = Object.fromEntries(Object.entries(grouped).filter(([k]) => known.has(k)))"
+      ]
+    },
+    {
+      "file": "src/App.js",
+      "lang": "javascript",
+      "lines": 103,
+      "raw_imports": [
+        "./components/auth/AuthModal",
+        "./components/common/Footer",
+        "./components/common/Header",
+        "./components/detail/Detail",
+        "./components/home/Hero",
+        "./components/home/LiveBoard",
+        "./components/market/LivePage",
+        "./context/AuthContext",
+        "./services/api",
+        "./theme",
+        "./utils/translate",
+        "react",
+        "react-native"
+      ],
+      "symbols": [
+        "L15: function App() {",
+        "L24: function Home() {",
+        "L34: const changeLang = useCallback((nextLang) => {",
+        "L42: const load = () => {",
+        "L67: const items = useMemo(() => makeItems(feed.commodities), [feed.commodities])",
+        "L71: const select = useCallback((id) => {",
+        "L77: const home = useCallback(() => {",
+        "L82: const item = items.find(quote => quote.id === selectedId)"
+      ]
+    },
+    {
+      "file": "src/components/auth/AuthModal.js",
+      "lang": "javascript",
+      "lines": 388,
+      "raw_imports": [
+        "../../context/AuthContext",
+        "../../theme",
+        "../common/Icons",
+        "react",
+        "react-native",
+        "react-native-svg"
+      ],
+      "symbols": [
+        "L8: function EyeToggle({ shown, onPress }) {",
+        "L30: function RoleCheckbox({ label, desc, checked, onPress }) {",
+        "L48: function AuthModal({ visible, onClose }) {",
+        "L64: const reset = (nextMode) => {",
+        "L72: const submit = async () => {"
+      ]
+    },
+    {
+      "file": "src/components/common/Footer.js",
+      "lang": "javascript",
+      "lines": 65,
+      "raw_imports": [
+        "../../../assets/logo-full.png",
+        "../../theme",
+        "../../utils/translate",
+        "react",
+        "react-native"
+      ],
+      "symbols": [
+        "L8: function Footer() {"
+      ]
+    },
+    {
+      "file": "src/components/common/Header.js",
+      "lang": "javascript",
+      "lines": 210,
+      "raw_imports": [
+        "../../../assets/logo-full.png",
+        "../../context/AuthContext",
+        "../../theme",
+        "../../utils/format",
+        "../../utils/translate",
+        "./Icons",
+        "react",
+        "react-native"
+      ],
+      "symbols": [
+        "L11: function Ticker({ items, onSelect }) {",
+        "L25: const row = (key, measure) => (",
+        "L56: function Header({ items, feed, lang, setLang, onSelect, onHome, onOpenAuth }) {"
+      ]
+    },
+    {
+      "file": "src/components/common/Icons.js",
+      "lang": "javascript",
+      "lines": 60,
+      "raw_imports": [
+        "react",
+        "react-native-svg"
+      ],
+      "symbols": [
+        "L4: const base = (size, color, sw = 2) => ({",
+        "L9: export const SearchIcon = ({ size = 20, color = '#6C7A63' }) => (",
+        "L16: export const MicIcon = ({ size = 20, color = '#fff' }) => (",
+        "L24: export const CloseIcon = ({ size = 18, color = '#6C7A63' }) => (",
+        "L31: export const ArrowLeftIcon = ({ size = 18, color = '#0C4C00' }) => (",
+        "L38: export const UserIcon = ({ size = 18, color = '#0C4C00' }) => (",
+        "L46: export const LeafShape = ({ size = 220, color = '#fff', opacity = 0.06, style }) => (",
+        "L53: export const BloomShape = ({ size = 160, color = '#F0577B', opacity = 0.14, style }) => ("
+      ]
+    },
+    {
+      "file": "src/components/detail/Charts.js",
+      "lang": "javascript",
+      "lines": 148,
+      "raw_imports": [
+        "../../theme",
+        "../../utils/format",
+        "react",
+        "react-native",
+        "react-native-svg"
+      ],
+      "symbols": [
+        "L9: function PriceChart({ data, symbol, unit, height = 240 }) {",
+        "L13: const g = useMemo(() => {",
+        "L14: const lo = Math.min(...data.map((d) => d.low ?? d.modal))",
+        "L15: const hi = Math.max(...data.map((d) => d.high ?? d.modal))",
+        "L25: const tx = (t) => PAD.l + (t1 === t0 ? iw / 2 : ((t - t0) / (t1 - t0)) * iw)",
+        "L26: const x = (i) => tx(data[i].date.getTime())",
+        "L27: const y = (v) => PAD.t + ih - ((v - g.yMin) / (g.yMax - g.yMin || 1)) * ih",
+        "L29: const line = data.map((d, i) => (i === 0 ? `M${x(0).toFixed(1)} ${y(d.modal).toFixed(1)}`",
+        "L35: const xl = Array.from({ length: nx }, (_, k) => (nx === 1 ? t0 : t0 + (k / (nx - 1)) * (t1 - t0)))",
+        "L37: const locate = (e) => {",
+        "L91: function MonthlyBars({ months, symbol, height = 230 }) {",
+        "L94: const maxV = Math.max(...months.map((m) => m.avg))",
+        "L100: const y = (v) => PAD.t + ih - (v / yMax) * ih"
+      ]
+    },
+    {
+      "file": "src/components/detail/Detail.js",
+      "lang": "javascript",
+      "lines": 182,
+      "raw_imports": [
+        "../../services/api",
+        "../../theme",
+        "../../utils/format",
+        "../common/Icons",
+        "./Charts",
+        "react",
+        "react-native"
+      ],
+      "symbols": [
+        "L9: const Stat = ({ label, value, tone }) => (",
+        "L16: const Card = ({ children, style }) => <View style={[styles.card, style]}>{children}</View>",
+        "L18: function Detail({ item, lang, onClose }) {",
+        "L22: const r = RANGES.find(x => x.key === range)",
+        "L23: const days = useMemo(() => observations(item, r.days), [item, r.days])",
+        "L24: const months = useMemo(() => monthlyAverages(days), [days])",
+        "L25: const modals = days.map(d => d.modal)",
+        "L28: const avg = days.length ? modals.reduce((sum, v) => sum + v, 0) / days.length : null"
+      ]
+    },
+    {
+      "file": "src/components/home/Hero.js",
+      "lang": "javascript",
+      "lines": 325,
+      "raw_imports": [
+        "../../theme",
+        "../common/Icons",
+        "expo-linear-gradient",
+        "react",
+        "react-native"
+      ],
+      "symbols": [
+        "L7: function Highlight({ text, q, style, hlStyle }) {",
+        "L19: function Hero({ items, lang, onSelect, selectedId }) {",
+        "L36: const toggleVoice = () => {",
+        "L84: const results = useMemo(() => {",
+        "L106: const pick = (it) => {",
+        "L113: const onKey = (e) => {",
+        "L121: const marketHighlights = useMemo(() => {"
+      ]
+    },
+    {
+      "file": "src/components/home/LiveBoard.js",
+      "lang": "javascript",
+      "lines": 315,
+      "raw_imports": [
+        "../../theme",
+        "../../utils/format",
+        "react",
+        "react-native"
+      ],
+      "symbols": [
+        "L6: export const useCols = () => {",
+        "L38: function PriceCard({ item, lang, onPress, active, unitMode }) {",
+        "L91: function LiveBoard({ items, feed, lang, onSelect, selectedId }) {",
+        "L98: const sections = useMemo(() => {",
+        "L108: const sorter = (a, b) => {",
+        "L123: const counts = useMemo(() => ({"
+      ]
+    },
+    {
+      "file": "src/components/market/LivePage.js",
+      "lang": "javascript",
+      "lines": 138,
+      "raw_imports": [
+        "../../../assets/logo-mark.png",
+        "../../services/api",
+        "../../theme",
+        "../../utils/format",
+        "react",
+        "react-native"
+      ],
+      "symbols": [
+        "L12: function LivePage() {",
+        "L19: const load = () => {",
+        "L32: const markets = useMemo(() => ['All', ...[...new Set((feed.rows || []).map(r => r.market))].sort()], [feed.rows])",
+        "L33: const rows = useMemo(() => (feed.rows || [])",
+        "L37: const newest = feed.rows?.length ? feed.rows.reduce((m, r) => (r.date > m ? r.date : m), '') : null"
+      ]
+    },
+    {
+      "file": "src/context/AuthContext.js",
+      "lang": "javascript",
+      "lines": 70,
+      "raw_imports": [
+        "../lib/supabase",
+        "react"
+      ],
+      "symbols": [
+        "L14: function AuthProvider({ children }) {",
+        "L27: const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {",
+        "L33: const signIn = async (email, password, rememberMe = true) => {",
+        "L40: const resetPassword = async (email) => {",
+        "L47: const signUp = async (email, password, fullName, role = 'consumer') => {",
+        "L58: const signOut = async () => {",
+        "L70: export const useAuth = () => useContext(AuthContext);"
+      ]
+    },
+    {
+      "file": "src/lib/supabase.js",
+      "lang": "javascript",
+      "lines": 58,
+      "raw_imports": [
+        "@supabase/supabase-js"
+      ],
+      "symbols": [
+        "L6: export const isSupabaseConfigured = Boolean(",
+        "L12: function setRememberPreference(remember) {",
+        "L50: export const supabase = isSupabaseConfigured"
+      ]
+    },
+    {
+      "file": "src/services/api.js",
+      "lang": "javascript",
+      "lines": 80,
+      "raw_imports": [],
+      "symbols": [
+        "L21: export const RANGES = [{ key: '7D', days: 7 }, { key: '30D', days: 30 }, { key: '90D', days: 90 }, { key: '6M', days: 180 }];",
+        "L23: async function fetchPrices(path, signal) {",
+        "L33: const parseDay = (iso) => new Date(iso + 'T12:00:00')",
+        "L36: function makeItems(commodities = []) {",
+        "L39: const series = (c.series || []).filter(r => Number.isFinite(r.modal) && r.modal > 0 && r.date)",
+        "L55: function observations(item, days) {",
+        "L70: function monthlyAverages(days) {"
+      ]
+    },
+    {
+      "file": "src/theme/index.js",
+      "lang": "javascript",
+      "lines": 45,
+      "raw_imports": [],
+      "symbols": [
+        "L2: export const colors = {",
+        "L35: export const font = {",
+        "L39: export const shadow = {",
+        "L45: export const MAX_W = 1180;"
+      ]
+    },
+    {
+      "file": "src/utils/format.js",
+      "lang": "javascript",
+      "lines": 30,
+      "raw_imports": [],
+      "symbols": [
+        "L1: export const amount = (n, symbol = '') => Number.isFinite(n) ? symbol + n.toFixed(2) : '—';",
+        "L3: export const pct = (n, signed = true) => (signed && n > 0 ? '+' : '') + n.toFixed(2) + '%';",
+        "L5: const pad = (n) => String(n).padStart(2, '0')",
+        "L6: export const isoDate = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;",
+        "L7: export const mmdd = (d) => `${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;",
+        "L9: export const dayMon = (d) => `${d.getDate()} ${MON[d.getMonth()]}`;",
+        "L10: export const monYY = (d) => `${MON[d.getMonth()]} ${String(d.getFullYear()).slice(2)}`;",
+        "L11: export const clock = (d) => {",
+        "L19: function niceTicks(min, max, count = 6) {"
+      ]
+    },
+    {
+      "file": "src/utils/translate.js",
+      "lang": "javascript",
+      "lines": 99,
+      "raw_imports": [],
+      "symbols": [
+        "L4: function getSavedWebLanguage() {",
+        "L10: function initWebTranslate() {",
+        "L66: function setCookie(val) {",
+        "L74: function setWebLanguage(lang) {",
+        "L79: const applyToCombo = (tries = 0) => {",
+        "L94: function noTranslateRef(node) {"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "api/gurgaon/[...path].mjs",
+      "to": "server/api.mjs"
+    },
+    {
+      "from": "index.js",
+      "to": "src/App.js"
+    },
+    {
+      "from": "metro.config.js",
+      "to": "server/api.mjs"
+    },
+    {
+      "from": "scripts/build-seed.mjs",
+      "to": "server/commodities.mjs"
+    },
+    {
+      "from": "scripts/import-mandi-csv.mjs",
+      "to": "server/commodities.mjs"
+    },
+    {
+      "from": "scripts/import-mandi-json.mjs",
+      "to": "server/commodities.mjs"
+    },
+    {
+      "from": "scripts/sync-api-to-supabase.mjs",
+      "to": "server/commodities.mjs"
+    },
+    {
+      "from": "scripts/sync-api-to-supabase.mjs",
+      "to": "server/mandi-client.mjs"
+    },
+    {
+      "from": "scripts/sync-api-to-supabase.mjs",
+      "to": "server/updater.mjs"
+    },
+    {
+      "from": "server/api.mjs",
+      "to": "server/commodities.mjs"
+    },
+    {
+      "from": "server/api.mjs",
+      "to": "server/mandi-client.mjs"
+    },
+    {
+      "from": "server/api.mjs",
+      "to": "server/store.mjs"
+    },
+    {
+      "from": "server/api.mjs",
+      "to": "server/updater.mjs"
+    },
+    {
+      "from": "server/store.mjs",
+      "to": "server/commodities.mjs"
+    },
+    {
+      "from": "server/updater.mjs",
+      "to": "server/commodities.mjs"
+    },
+    {
+      "from": "server/updater.mjs",
+      "to": "server/mandi-client.mjs"
+    },
+    {
+      "from": "server/updater.mjs",
+      "to": "server/store.mjs"
+    },
+    {
+      "from": "src/App.js",
+      "to": "src/components/auth/AuthModal.js"
+    },
+    {
+      "from": "src/App.js",
+      "to": "src/components/common/Footer.js"
+    },
+    {
+      "from": "src/App.js",
+      "to": "src/components/common/Header.js"
+    },
+    {
+      "from": "src/App.js",
+      "to": "src/components/detail/Detail.js"
+    },
+    {
+      "from": "src/App.js",
+      "to": "src/components/home/Hero.js"
+    },
+    {
+      "from": "src/App.js",
+      "to": "src/components/home/LiveBoard.js"
+    },
+    {
+      "from": "src/App.js",
+      "to": "src/components/market/LivePage.js"
+    },
+    {
+      "from": "src/App.js",
+      "to": "src/context/AuthContext.js"
+    },
+    {
+      "from": "src/App.js",
+      "to": "src/services/api.js"
+    },
+    {
+      "from": "src/App.js",
+      "to": "src/theme/index.js"
+    },
+    {
+      "from": "src/App.js",
+      "to": "src/utils/translate.js"
+    },
+    {
+      "from": "src/components/auth/AuthModal.js",
+      "to": "src/context/AuthContext.js"
+    },
+    {
+      "from": "src/components/auth/AuthModal.js",
+      "to": "src/theme/index.js"
+    },
+    {
+      "from": "src/components/auth/AuthModal.js",
+      "to": "src/components/common/Icons.js"
+    },
+    {
+      "from": "src/components/common/Footer.js",
+      "to": "src/theme/index.js"
+    },
+    {
+      "from": "src/components/common/Footer.js",
+      "to": "src/utils/translate.js"
+    },
+    {
+      "from": "src/components/common/Header.js",
+      "to": "src/context/AuthContext.js"
+    },
+    {
+      "from": "src/components/common/Header.js",
+      "to": "src/theme/index.js"
+    },
+    {
+      "from": "src/components/common/Header.js",
+      "to": "src/utils/format.js"
+    },
+    {
+      "from": "src/components/common/Header.js",
+      "to": "src/utils/translate.js"
+    },
+    {
+      "from": "src/components/common/Header.js",
+      "to": "src/components/common/Icons.js"
+    },
+    {
+      "from": "src/components/detail/Charts.js",
+      "to": "src/theme/index.js"
+    },
+    {
+      "from": "src/components/detail/Charts.js",
+      "to": "src/utils/format.js"
+    },
+    {
+      "from": "src/components/detail/Detail.js",
+      "to": "src/services/api.js"
+    },
+    {
+      "from": "src/components/detail/Detail.js",
+      "to": "src/theme/index.js"
+    },
+    {
+      "from": "src/components/detail/Detail.js",
+      "to": "src/utils/format.js"
+    },
+    {
+      "from": "src/components/detail/Detail.js",
+      "to": "src/components/common/Icons.js"
+    },
+    {
+      "from": "src/components/detail/Detail.js",
+      "to": "src/components/detail/Charts.js"
+    },
+    {
+      "from": "src/components/home/Hero.js",
+      "to": "src/theme/index.js"
+    },
+    {
+      "from": "src/components/home/Hero.js",
+      "to": "src/components/common/Icons.js"
+    },
+    {
+      "from": "src/components/home/LiveBoard.js",
+      "to": "src/theme/index.js"
+    },
+    {
+      "from": "src/components/home/LiveBoard.js",
+      "to": "src/utils/format.js"
+    },
+    {
+      "from": "src/components/market/LivePage.js",
+      "to": "src/services/api.js"
+    },
+    {
+      "from": "src/components/market/LivePage.js",
+      "to": "src/theme/index.js"
+    },
+    {
+      "from": "src/components/market/LivePage.js",
+      "to": "src/utils/format.js"
+    },
+    {
+      "from": "src/context/AuthContext.js",
+      "to": "src/lib/supabase.js"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+flowchart TD
+  N0["api/gurgaon/[...path].mjs"]
+  N1["index.js"]
+  N2["metro.config.js"]
+  N3["scripts/build-history.py"]
+  N4["scripts/build-seed.mjs"]
+  N5["scripts/import-mandi-csv.mjs"]
+  N6["scripts/import-mandi-json.mjs"]
+  N7["scripts/sync-api-to-supabase.mjs"]
+  N8["server/api.mjs"]
+  N9["server/auth.mjs"]
+  N10["server/commodities.mjs"]
+  N11["server/mandi-client.mjs"]
+  N12["server/store.mjs"]
+  N13["server/updater.mjs"]
+  N14["src/App.js"]
+  N15["src/components/auth/AuthModal.js"]
+  N16["src/components/common/Footer.js"]
+  N17["src/components/common/Header.js"]
+  N18["src/components/common/Icons.js"]
+  N19["src/components/detail/Charts.js"]
+  N20["src/components/detail/Detail.js"]
+  N21["src/components/home/Hero.js"]
+  N22["src/components/home/LiveBoard.js"]
+  N23["src/components/market/LivePage.js"]
+  N24["src/context/AuthContext.js"]
+  N25["src/lib/supabase.js"]
+  N26["src/services/api.js"]
+  N27["src/theme/index.js"]
+  N28["src/utils/format.js"]
+  N29["src/utils/translate.js"]
+  N0 --> N8
+  N1 --> N14
+  N2 --> N8
+  N4 --> N10
+  N5 --> N10
+  N6 --> N10
+  N7 --> N10
+  N7 --> N11
+  N7 --> N13
+  N8 --> N10
+  N8 --> N11
+  N8 --> N12
+  N8 --> N13
+  N12 --> N10
+  N13 --> N10
+  N13 --> N11
+  N13 --> N12
+  N14 --> N15
+  N14 --> N16
+  N14 --> N17
+  N14 --> N20
+  N14 --> N21
+  N14 --> N22
+  N14 --> N23
+  N14 --> N24
+  N14 --> N26
+  N14 --> N27
+  N14 --> N29
+  N15 --> N24
+  N15 --> N27
+  N15 --> N18
+  N16 --> N27
+  N16 --> N29
+  N17 --> N24
+  N17 --> N27
+  N17 --> N28
+  N17 --> N29
+  N17 --> N18
+  N19 --> N27
+  N19 --> N28
+  N20 --> N26
+  N20 --> N27
+  N20 --> N28
+  N20 --> N18
+  N20 --> N19
+  N21 --> N27
+  N21 --> N18
+  N22 --> N27
+  N22 --> N28
+  N23 --> N26
+  N23 --> N27
+  N23 --> N28
+  N24 --> N25

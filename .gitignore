@@ -5,4 +5,4 @@ dist
 .env.*
 data/gurgaon-store.json
 old
-old version
+old version.env
