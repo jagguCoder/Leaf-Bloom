@@ -3,11 +3,11 @@ Files Indexed: 30 | Internal Dependency Links: 53
 
 ## Recent Git Activity
 ```text
+11734db first commit
+aa9dc42 Update Leaf-Bloom mandi pipeline, source status, and 320px UI fixes
 652d403 mic fix
 c8ca17b header fix
 167899f server fix
-8018d9f Update .gitignore
-ee6ff4a v3
 ```
 
 ## Core Hub Files (High Impact - Edit Carefully)

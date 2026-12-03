@@ -4,5 +4,6 @@ dist
 .env
 .env.*
 data/gurgaon-store.json
-old
-old version.env
+.atlas
+data
+
