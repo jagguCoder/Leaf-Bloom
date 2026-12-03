@@ -4,6 +4,6 @@ dist
 .env
 .env.*
 data/gurgaon-store.json
-.atlas
+
 data
 
